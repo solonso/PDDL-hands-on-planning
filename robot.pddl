@@ -9,14 +9,14 @@
   )
 
   (:init
-    (robot_at r1 wp1)
-    (table_at table1 wp1)
-    (table_at table2 wp2)
-    (cup_at cup1 table1)
-    (hand_empty r1)
-    (= (distance wp1 wp2) 3)
-    (= (distance wp2 wp1) 3)
-  )
+  (robot_at r1 wp1)
+  (table_at table1 wp1)
+  (table_at table2 wp2)
+  (cup_at cup1 table1)
+  (hand_empty r1)
+  (= (distance wp1 wp2) 3)
+  (= (distance wp2 wp1) 3)
+)
 
   (:goal
     (and

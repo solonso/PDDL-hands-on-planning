@@ -10,29 +10,28 @@
   )
 
   (:predicates
-    (robot_at ?r - robot ?w - waypoint)
-    (cup_at ?c - cup ?t - table)
-    (table_at ?t - table ?w - waypoint)
-    (holding ?r - robot ?c - cup)
-    (hand_empty ?r - robot)
-  )
+  (robot_at ?r - robot ?w - waypoint)
+  (cup_at ?c - cup ?t - table)
+  (table_at ?t - table ?w - waypoint)
+  (holding ?r - robot ?c - cup)
+  (hand_empty ?r - robot)
+)
 
   (:functions
     (distance ?wp1 ?wp2 - waypoint)
   )
 
   (:durative-action move
-    :parameters (?r - robot ?from ?to - waypoint)
-    :duration (= ?duration 10)
-    :condition (and
-      (at start (robot_at ?r ?from))
-    ;   (over all (robot_at ?r ?from))
-    )
-    :effect (and
-      (at start (not (robot_at ?r ?from)))
-      (at end (robot_at ?r ?to))
-    )
+  :parameters (?r - robot ?from ?to - waypoint)
+  :duration (= ?duration (distance ?from ?to))
+  :condition (at start (robot_at ?r ?from))
+  :effect (and
+    (at start (not (robot_at ?r ?from)))
+    (at end (robot_at ?r ?to))
   )
+)
+
+
   (:durative-action pick
       :parameters (?r - robot ?c - cup ?t - table ?w - waypoint)
       :duration (= ?duration 5)
