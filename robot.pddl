@@ -27,6 +27,7 @@
 
     ;; cups
     (cup_at cup1 table0)    ;; cup1 on table0 (wp0)
+    (cup_at cup2 table1)    ;; cup2 on table1 (wp1)
     (has     person1 cup2)  ;; cup2 held by person1 (wp1)
 
     ;; distances
@@ -39,8 +40,9 @@
   (:goal
     (and
       (cup_at cup1 table1)    ;; cup1 → table1 (wp1)
+
       (has    person2 cup2)   ;; cup2 → person2 (wp2)
-      (robot_at r1 wp3)       ;; robot ends at wp3
+      (robot_at r1 wp3)       ;; robot ends at wp
     )
   )
 )
