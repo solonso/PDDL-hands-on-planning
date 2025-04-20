@@ -1,58 +1,46 @@
+;; deliverables/task2_multi_persons_fixed.pddl
 (define (problem task2_multi_persons)
   (:domain office_domain_simple)
 
   (:objects
-    r1 - robot
-
-    wp1 wp2 wp3 - waypoint
-
-    table1 table2 - table
-
-    cup1 cup2 - cup
-
-    person1 person2 - person
+    r1              - robot
+    wp0 wp1 wp2 wp3  - waypoint
+    table0 table1 table2 - table
+    cup1 cup2       - cup
+    person0 person1 person2 - person
   )
 
   (:init
-    ; robot start
-    (robot_at r1 wp1)
+    ;; robot start
+    (robot_at r1 wp0)
+    (hand_empty r1)
 
-    ; table positions
+    ;; tables
+    (table_at table0 wp0)
     (table_at table1 wp1)
     (table_at table2 wp2)
 
-    ; person positions
-    (person_at person1 wp2)
-    (person_at person2 wp3)
+    ;; people
+    (person_at person0 wp0)
+    (person_at person1 wp1)
+    (person_at person2 wp2)
 
-    ; cup1 starts on table1
-    (cup_at cup1 table1)
+    ;; cups
+    (cup_at cup1 table0)    ;; cup1 on table0 (wp0)
+    (has     person1 cup2)  ;; cup2 held by person1 (wp1)
 
-    ; cup2 is held by person1
-    (has person1 cup2)
-
-    ; robot starts empty
-    (hand_empty r1)
-
-    ; waypoint distances
+    ;; distances
+    (= (distance wp0 wp1) 2)
     (= (distance wp1 wp2) 4)
-    (= (distance wp2 wp1) 4)
     (= (distance wp2 wp3) 5)
-    (= (distance wp3 wp2) 5)
-    (= (distance wp1 wp3) 7)
-    (= (distance wp3 wp1) 7)
+    ;; you can add symmetric entries if your planner needs them
   )
 
   (:goal
     (and
-      ; cup1 has been moved to table2
-      (cup_at cup1 table2)
-
-      ; ; cup2 is now with person2
-      (has person2 cup2)
-
-      ; ; robot ends up at wp3 (optional, for completeness)
-      (robot_at r1 wp3)
+      (cup_at cup1 table1)    ;; cup1 → table1 (wp1)
+      (has    person2 cup2)   ;; cup2 → person2 (wp2)
+      (robot_at r1 wp3)       ;; robot ends at wp3
     )
   )
 )
