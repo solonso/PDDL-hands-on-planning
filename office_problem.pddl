@@ -1,5 +1,5 @@
 (define (problem office_problem)
-  (:domain office_domain_simples)
+  (:domain office_domain)
 
   (:objects
     ;; Robot

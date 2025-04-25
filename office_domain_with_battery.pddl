@@ -1,4 +1,4 @@
-(define (domain office_domain_simples)
+(define (domain office_domain)
 
   (:requirements :strips :typing :durative-actions :numeric-fluents)
 
